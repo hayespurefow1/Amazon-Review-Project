@@ -15,7 +15,6 @@ sort -u negative.filtered > neg_words_sorted.txt
 comm -23 pos_words_sorted.txt neg_words_sorted.txt > only_positive.txt
 comm -13 pos_words_sorted.txt neg_words_sorted.txt > only_negative.txt
 comm -12 pos_words_sorted.txt neg_words_sorted.txt > shared.txt
-# rank the one-sided words by how often they occur
 for p in positive negative; do
   awk 'NR==FNR{a[$1];next} $2 in a' only_$p.txt $p.freq > top_only_$p.txt
 done
